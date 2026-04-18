@@ -1,0 +1,191 @@
+[gd_scene load_steps=27 format=3 uid="uid://bb8s8bivd7o84"]
+
+[ext_resource type="Script" uid="uid://depnqr6a4i2ch" path="res://scripts/battle/BattleManager.gd" id="1"]
+[ext_resource type="Resource" uid="uid://de3mk2ns2k58n" path="res://data/configs/battle_config.tres" id="4"]
+[ext_resource type="Resource" uid="uid://dyfdsxrqkglv" path="res://data/stages/stage_1_1.tres" id="5"]
+[ext_resource type="Resource" path="res://data/pets/squirrel/pet_squirrel_001.tres" id="6"]
+[ext_resource type="Resource" path="res://data/pets/bat/pet_bat_001.tres" id="7"]
+[ext_resource type="Resource" path="res://data/pets/beetle/pet_beetle_001.tres" id="8"]
+[ext_resource type="Resource" uid="uid://ig5jdx57kekx" path="res://data/monsters/monster_slime_fire.tres" id="9"]
+[ext_resource type="Resource" uid="uid://ce0jpxw8s2qdk" path="res://data/monsters/monster_slime_water.tres" id="10"]
+[ext_resource type="Resource" uid="uid://xocpb4m4gl2b" path="res://data/monsters/monster_slime_wood.tres" id="11"]
+[ext_resource type="Script" uid="uid://bjtywg5m5slus" path="res://resources/MonsterResource.gd" id="12_7acxt"]
+[ext_resource type="Script" uid="uid://7f4jr3ai5tmc" path="res://scripts/battle/BattleWeatherHud.gd" id="15_wx"]
+[ext_resource type="PackedScene" path="res://scenes/ui/StageFailedUI.tscn" id="16_fail"]
+[ext_resource type="PackedScene" path="res://scenes/ui/StageResultUI.tscn" id="17_result"]
+[ext_resource type="Resource" uid="uid://7c0u7n17a8yq" path="res://data/monsters/monster_boss_gatekeeper.tres" id="18_boss"]
+[ext_resource type="Script" uid="uid://c54c8swu1e0ah" path="res://scripts/battle/BattleDebugLayer.gd" id="19_debug"]
+[ext_resource type="Script" uid="uid://0tv6ds6y2143" path="res://scripts/battle/BattleGridManager.gd" id="20_grid"]
+[ext_resource type="Script" uid="uid://cca6ldmuorhvk" path="res://scripts/battle/BattleTelegraphLayer.gd" id="21_tele"]
+[ext_resource type="Script" uid="uid://dgqt33wcxtrlh" path="res://scripts/battle/BattleDragController.gd" id="22_drag"]
+[ext_resource type="Resource" uid="uid://blm7oflvwtxxn" path="res://data/monsters/monster_temp_boss.tres" id="23_tempboss"]
+[ext_resource type="PackedScene" uid="uid://bp4trgsm45xxw" path="res://scenes/battle/actors/BattleActor2D.tscn" id="24_actor_scene"]
+[ext_resource type="Script" uid="uid://cvk7f775r7u0n" path="res://scripts/battle/BattleGridOverlay2D.gd" id="24_gridov"]
+[ext_resource type="PackedScene" path="res://scenes/battle/layout/BattleGrid.tscn" id="24_grid_scene"]
+[ext_resource type="Texture2D" uid="uid://bwapqd24pxtwf" path="res://assets/fightscenes/fightscene_bg_board_and_grid.png" id="30_fight_bg"]
+[ext_resource type="PackedScene" path="res://scenes/battle/BattleHUD.tscn" id="63_hud_scene"]
+[ext_resource type="PackedScene" uid="uid://deau8hmh1rkgj" path="res://scenes/battle/SealingSystem.tscn" id="64_seal_scene"]
+[ext_resource type="PackedScene" uid="uid://biidq1kt8msj1" path="res://scenes/battle/VFXManager.tscn" id="65_vfx_scene"]
+
+[node name="BattleScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BattleBackground" type="TextureRect" parent="."]
+z_index = -8
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("30_fight_bg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BattlefieldRoot" type="Node2D" parent="."]
+
+[node name="BattleGrid" parent="BattlefieldRoot" instance=ExtResource("24_grid_scene")]
+
+[node name="GridOverlay" type="Node2D" parent="BattlefieldRoot"]
+visible = false
+z_index = -2
+script = ExtResource("24_gridov")
+
+[node name="EnemyZone" type="Control" parent="BattlefieldRoot"]
+layout_mode = 3
+anchors_preset = 0
+offset_top = 50.0
+offset_right = 360.0
+offset_bottom = 200.0
+
+[node name="MidZone" type="Control" parent="BattlefieldRoot"]
+layout_mode = 3
+anchors_preset = 0
+offset_top = 200.0
+offset_right = 360.0
+offset_bottom = 515.0
+metadata/_edit_lock_ = true
+
+[node name="AllyZone" type="Control" parent="BattlefieldRoot"]
+layout_mode = 3
+anchors_preset = 0
+offset_top = 515.0
+offset_right = 360.0
+offset_bottom = 530.0
+
+[node name="EnemyFront" type="Node2D" parent="BattlefieldRoot"]
+y_sort_enabled = true
+
+[node name="Enemy1" parent="BattlefieldRoot/EnemyFront" instance=ExtResource("24_actor_scene")]
+position = Vector2(180, 192)
+show_local_ui = false
+team = "enemy"
+monster_data = ExtResource("23_tempboss")
+battle_config = ExtResource("4")
+
+[node name="BattleTelegraphLayer" type="Node2D" parent="BattlefieldRoot"]
+z_index = 40
+script = ExtResource("21_tele")
+
+[node name="AllyFront" type="Node2D" parent="BattlefieldRoot"]
+y_sort_enabled = true
+
+[node name="Ally1" parent="BattlefieldRoot/AllyFront" instance=ExtResource("24_actor_scene")]
+position = Vector2(94, 479)
+show_local_ui = false
+pet_data = ExtResource("6")
+battle_config = ExtResource("4")
+
+[node name="Ally2" parent="BattlefieldRoot/AllyFront" instance=ExtResource("24_actor_scene")]
+position = Vector2(180, 481)
+show_local_ui = false
+pet_data = ExtResource("7")
+battle_config = ExtResource("4")
+
+[node name="Ally3" parent="BattlefieldRoot/AllyFront" instance=ExtResource("24_actor_scene")]
+position = Vector2(262, 483)
+show_local_ui = false
+pet_data = ExtResource("8")
+battle_config = ExtResource("4")
+
+[node name="SkillTargetMarker" type="Marker2D" parent="BattlefieldRoot"]
+position = Vector2(180, 290)
+
+[node name="BattleHUD" parent="." instance=ExtResource("63_hud_scene")]
+layout_mode = 1
+
+[node name="BattleSealLayer" parent="." instance=ExtResource("64_seal_scene")]
+
+[node name="CutInOverlay" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+offset_right = 360.0
+offset_bottom = 640.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.42)
+
+[node name="VFXManager" parent="." instance=ExtResource("65_vfx_scene")]
+
+[node name="BattleGridManager" type="Node" parent="."]
+script = ExtResource("20_grid")
+grid_origin_x = 94.605
+grid_origin_y = 337.72
+cell_w = 82.47
+cell_h = 73.315
+
+[node name="BattleWeatherHud" type="CanvasLayer" parent="."]
+script = ExtResource("15_wx")
+battle_manager_path = NodePath("../BattleManager")
+
+[node name="BattleDebugLayer" type="CanvasLayer" parent="."]
+layer = 40
+script = ExtResource("19_debug")
+battle_manager_path = NodePath("../BattleManager")
+enemy_zone_path = NodePath("../BattlefieldRoot/EnemyZone")
+mid_zone_path = NodePath("../BattlefieldRoot/MidZone")
+ally_zone_path = NodePath("../BattlefieldRoot/AllyZone")
+skill_target_marker_path = NodePath("../BattlefieldRoot/SkillTargetMarker")
+grid_manager_path = NodePath("../BattleGridManager")
+debug_enabled = false
+
+[node name="BattleDragController" type="Node" parent="."]
+script = ExtResource("22_drag")
+battle_manager_path = NodePath("../BattleManager")
+grid_manager_path = NodePath("../BattleGridManager")
+
+[node name="StageFailedUI" parent="." instance=ExtResource("16_fail")]
+visible = false
+
+[node name="StageResultUI" parent="." instance=ExtResource("17_result")]
+visible = false
+
+[node name="BattleManager" type="Node" parent="."]
+script = ExtResource("1")
+stage_data = ExtResource("5")
+battle_config = ExtResource("4")
+monster_library = Array[ExtResource("12_7acxt")]([ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("18_boss"), ExtResource("23_tempboss")])
+ally_actor_paths = Array[NodePath]([NodePath("../BattlefieldRoot/AllyFront/Ally1"), NodePath("../BattlefieldRoot/AllyFront/Ally2"), NodePath("../BattlefieldRoot/AllyFront/Ally3")])
+enemy_actor_paths = Array[NodePath]([NodePath("../BattlefieldRoot/EnemyFront/Enemy1")])
+feedback_manager_path = NodePath("../VFXManager/FeedbackManager")
+cut_in_panel_path = NodePath("../CutInOverlay")
+weather_label_path = NodePath("../BattleHUD/TopBar/WeatherLabel")
+wave_overlay_path = NodePath("../BattleHUD/WaveOverlay")
+wave_label_path = NodePath("../BattleHUD/WaveOverlay/WaveLabel")
+battlefield_root_path = NodePath("../BattlefieldRoot")
+opening_prompt_label_path = NodePath("../BattleHUD/TopBar/OpeningPromptLabel")
+stage_background_path = NodePath("../BattleBackground")
+exit_button_path = NodePath("../BattleHUD/TopBar/ExitBattleButton")
+hit_feedback_path = NodePath("../VFXManager/HitFeedbackManager")
+grid_manager_path = NodePath("../BattleGridManager")
+telegraph_layer_path = NodePath("../BattlefieldRoot/BattleTelegraphLayer")
+drag_controller_path = NodePath("../BattleDragController")
+battle_skill_fx_player_path = NodePath("../VFXManager/BattleSkillFxPlayer")
+pause_menu_overlay_path = NodePath("../BattleHUD/PauseMenuOverlay")
+pause_menu_continue_button_path = NodePath("../BattleHUD/PauseMenuOverlay/PauseMenuPanel/ContinueBattleButton")
+pause_menu_leave_button_path = NodePath("../BattleHUD/PauseMenuOverlay/PauseMenuPanel/BackToMapButton")

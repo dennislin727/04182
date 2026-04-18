@@ -1,0 +1,49 @@
+[gd_resource type="SpriteFrames" load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/battle_seal/light/frame0000.png" id="1_vw5mw"]
+[ext_resource type="Texture2D" path="res://assets/battle_seal/light/frame0001.png" id="2_e2ks1"]
+[ext_resource type="Texture2D" path="res://assets/battle_seal/light/frame0002.png" id="3_r0gj1"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_vw5mw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_e2ks1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_r0gj1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_vw5mw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_e2ks1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_r0gj1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_vw5mw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_e2ks1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_r0gj1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_vw5mw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_e2ks1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_r0gj1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]

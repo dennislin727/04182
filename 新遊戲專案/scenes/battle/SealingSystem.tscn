@@ -1,0 +1,246 @@
+[gd_scene load_steps=32 format=3 uid="uid://deau8hmh1rkgj"]
+
+[ext_resource type="Script" uid="uid://b3seg002pl3eu" path="res://scripts/battle/BattleSealManager.gd" id="1_mgr"]
+[ext_resource type="Script" uid="uid://duefbf2huuyes" path="res://scripts/battle/BattleSealUI.gd" id="2_ui"]
+[ext_resource type="Texture2D" uid="uid://d1ksryc6nsd5g" path="res://assets/battle_seal/seal_UI/soul/frame0000.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://0r08qt5cof0g" path="res://assets/battle_seal/seal_UI/soul/frame0001.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://b3vw8bxtbmxe1" path="res://assets/battle_seal/seal_UI/soul/frame0002.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://bup3kcopyidn" path="res://assets/battle_seal/seal_UI/soul/frame0003.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://cick24n7i6448" path="res://assets/battle_seal/seal_UI/soul/frame0004.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://dpygc5tlwheqq" path="res://assets/battle_seal/seal_UI/soul/frame0005.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://dfqw6qeh8sqd6" path="res://assets/battle_seal/seal_UI/soul/frame0006.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://drngbwhdjow13" path="res://assets/battle_seal/seal_UI/soul/frame0007.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://bglifomg5txrx" path="res://assets/battle_seal/seal_UI/soul/frame0008.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://h4ouwkp6mjgr" path="res://assets/battle_seal/seal_UI/idle/frame10000.png" id="12"]
+[ext_resource type="Texture2D" uid="uid://cgkuyphsalelk" path="res://assets/battle_seal/seal_UI/idle/frame10001.png" id="13"]
+[ext_resource type="Texture2D" uid="uid://chw144qu3qayx" path="res://assets/battle_seal/seal_UI/idle/frame10002.png" id="14"]
+[ext_resource type="Texture2D" uid="uid://dq2o2x4t2d8ta" path="res://assets/battle_seal/seal_UI/soul/frame40000.png" id="15"]
+[ext_resource type="Texture2D" uid="uid://d06aqedi30iq3" path="res://assets/battle_seal/seal_UI/soul/frame40001.png" id="16"]
+[ext_resource type="Texture2D" uid="uid://b4xaj6nyhafqy" path="res://assets/battle_seal/seal_UI/soul/frame40002.png" id="17"]
+[ext_resource type="Texture2D" uid="uid://sgdq360kitcr" path="res://assets/battle_seal/seal_UI/soul/frame40003.png" id="18"]
+[ext_resource type="Texture2D" uid="uid://hp2by430ui3" path="res://assets/battle_seal/seal_UI/soul/frame40004.png" id="19"]
+[ext_resource type="Texture2D" uid="uid://b2x6b1280vw0m" path="res://assets/battle_seal/seal_UI/soul/frame40005.png" id="20"]
+[ext_resource type="Texture2D" uid="uid://d0cexew2cfv7b" path="res://assets/battle_seal/seal_UI/soul/frame40006.png" id="21"]
+[ext_resource type="Texture2D" uid="uid://ca2fee6ra0e1u" path="res://assets/battle_seal/seal_UI/soul/frame40007.png" id="22"]
+[ext_resource type="Texture2D" uid="uid://bgmp2cmf5h7un" path="res://assets/battle_seal/seal_UI/soul/frame40008.png" id="23"]
+[ext_resource type="Texture2D" uid="uid://d1r0sul48xbk2" path="res://assets/battle_seal/seal_UI/soul/frame40009.png" id="24"]
+[ext_resource type="Texture2D" uid="uid://bep8ti7c1bwnl" path="res://assets/battle_seal/seal_UI/soul/frame40010.png" id="25"]
+[ext_resource type="Texture2D" uid="uid://iuy4esj2q4t2" path="res://assets/battle_seal/seal_UI/soul/frame40011.png" id="26"]
+[ext_resource type="Texture2D" uid="uid://biibv4isqsnmx" path="res://assets/battle_seal/seal_UI/soul/frame40012.png" id="27"]
+[ext_resource type="Texture2D" uid="uid://cxca2vtifk4c5" path="res://assets/battle_seal/seal_UI/soul/frame40013.png" id="28"]
+[ext_resource type="Texture2D" uid="uid://bou1ly4cex41x" path="res://assets/battle_seal/seal_UI/soul/frame40014.png" id="29"]
+[ext_resource type="Texture2D" uid="uid://djbm42rv1haoe" path="res://assets/battle_seal/seal_UI/soul/frame40015.png" id="30"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_seal_actor"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11")
+}],
+"loop": false,
+"name": &"open",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30")
+}],
+"loop": false,
+"name": &"spell",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14")
+}],
+"loop": true,
+"name": &"spell_idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30")
+}],
+"loop": false,
+"name": &"sword_fall",
+"speed": 14.0
+}]
+
+[node name="SealingSystem" type="CanvasLayer"]
+layer = 95
+
+[node name="SealToggleButton" type="Button" parent="."]
+offset_left = 296.0
+offset_top = 513.0
+offset_right = 348.0
+offset_bottom = 538.0
+mouse_filter = 1
+disabled = true
+toggle_mode = true
+text = "封印"
+
+[node name="BattleSealRoot" type="Node2D" parent="."]
+process_priority = 100
+script = ExtResource("1_mgr")
+
+[node name="BattleSealUI" type="Control" parent="BattleSealRoot"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 360.0
+offset_bottom = 640.0
+mouse_filter = 2
+script = ExtResource("2_ui")
+spell_progress_enter_threshold = null
+metadata/_edit_lock_ = true
+
+[node name="Filter" type="ColorRect" parent="BattleSealRoot/BattleSealUI"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.42)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="BattleSealRoot/BattleSealUI"]
+position = Vector2(181, 316)
+scale = Vector2(2.6, 2.6)
+sprite_frames = SubResource("SpriteFrames_seal_actor")
+animation = &"spell_idle"
+frame_progress = 0.00789064
+
+[node name="HintLabel" type="Label" parent="BattleSealRoot/BattleSealUI"]
+z_index = 2000
+z_as_relative = false
+layout_mode = 0
+offset_left = 20.0
+offset_top = 430.0
+offset_right = 340.0
+offset_bottom = 470.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+vertical_alignment = 1
